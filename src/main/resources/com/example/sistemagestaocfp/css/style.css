@@ -1,0 +1,111 @@
+.root{
+    -fx-background-color: #0B0F19;
+}
+
+/* PAINEL ESQUERDO */
+.leftPane{
+
+    -fx-background-image: url("../imagem/background.png.png");
+
+    -fx-background-size: cover;
+
+    -fx-background-position: center center;
+
+    -fx-background-repeat: no-repeat;
+}
+
+/* TÍTULO GRANDE */
+.title{
+    -fx-text-fill: white;
+    -fx-font-size: 34px;
+    -fx-font-weight: bold;
+}
+
+/* SUBTEXTO */
+.subtitle{
+    -fx-text-fill: #C7D0DD;
+    -fx-font-size: 16px;
+}
+
+/* TEXTO VERDE */
+.greenText{
+    -fx-text-fill: #00D4A3;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+/* CAMPOS */
+.text-field,
+.password-field{
+
+    -fx-background-color: #111827;
+
+    -fx-border-color: #1E3A5F;
+
+    -fx-border-radius: 12;
+
+    -fx-background-radius: 12;
+
+    -fx-text-fill: white;
+
+    -fx-padding: 12;
+
+    -fx-font-size: 14px;
+
+    -fx-pref-width: 450;
+}
+
+/* BOTÃO PRINCIPAL */
+.primaryButton{
+
+    -fx-background-color: #1565C0;
+
+    -fx-text-fill: white;
+
+    -fx-background-radius: 12;
+
+    -fx-font-size: 16px;
+
+    -fx-font-weight: bold;
+
+    -fx-cursor: hand;
+}
+
+/* HOVER */
+.primaryButton:hover{
+
+    -fx-background-color: #1976D2;
+}
+
+/* BOTÃO SECUNDÁRIO */
+.secondaryButton{
+
+    -fx-background-color: transparent;
+
+    -fx-border-color: #1565C0;
+
+    -fx-border-radius: 12;
+
+    -fx-text-fill: white;
+
+    -fx-font-size: 15px;
+
+    -fx-cursor: hand;
+}
+
+/* HOVER */
+.secondaryButton:hover{
+
+    -fx-background-color: rgba(21,101,192,0.15);
+}
+
+/* LINKS */
+.hyperlink{
+
+    -fx-text-fill: #4DA3FF;
+}
+
+.hyperlink:hover{
+
+    -fx-text-fill: #81C4FF;
+}

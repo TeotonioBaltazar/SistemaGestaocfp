@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.*?>
+        <?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1200.0"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.sistemagestaocfp.LoginController">
+
+
+    <children>
+
+        <HBox prefHeight="720" prefWidth="1200">
+
+            <!-- ESQUERDA -->
+            <VBox prefWidth="600"
+                  spacing="20"
+                  alignment="CENTER_LEFT"
+                  styleClass="leftPane">
+
+                <padding>
+                    <Insets top="60" right="50" bottom="60" left="50"/>
+                </padding>
+
+                <!--  <Label text="SCFP"
+                       style="-fx-text-fill:white;-fx-font-size:34px;-fx-font-weight:bold;" />
+                -->
+                <Label text="Gestão financeira moderna e segura"
+                       wrapText="true"
+                       styleClass="title"/>
+
+                <Label text="Controle receitas, despesas e metas com segurança."
+                       wrapText="true"
+                       styleClass="subtitle"/>
+
+            </VBox>
+
+            <!-- DIREITA -->
+            <VBox prefWidth="600"
+                  spacing="18"
+                  alignment="CENTER">
+
+                <padding>
+                    <Insets top="40" right="70" bottom="40" left="70"/>
+                </padding>
+
+                <Label text="LOGIN"
+                       styleClass="greenText"/>
+
+                <TextField fx:id="txtEmail"
+                           promptText="Email"
+                           prefHeight="45"/>
+
+                <PasswordField fx:id="txtSenha"
+                               promptText="Senha"
+                               prefHeight="45"/>
+
+                <Button text="Entrar"
+                        fx:id="btnEntrar"
+                        prefWidth="450"
+                        prefHeight="50"
+                        styleClass="primaryButton"/>
+
+                <Hyperlink text="Recuperar senha"
+                           fx:id="linkRecuperar"
+                           onAction="#abrirRecuperacao"/>
+
+                <Button text="Criar Conta"
+                        fx:id="btnCriarConta"
+                        onAction="#abrirCadastro"
+                        prefWidth="450"
+                        prefHeight="50"
+                        styleClass="secondaryButton"/>
+
+            </VBox>
+
+        </HBox>
+
+    </children>
+
+</AnchorPane>
+

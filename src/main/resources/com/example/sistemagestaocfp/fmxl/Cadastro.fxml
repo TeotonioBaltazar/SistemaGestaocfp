@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.*?>
+        <?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1200.0"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.sistemagestaocfp.CadastroController">
+
+    <children>
+
+        <HBox prefHeight="720" prefWidth="1200">
+
+            <!-- ESQUERDA -->
+            <VBox prefWidth="600"
+                  spacing="20"
+                  alignment="CENTER_LEFT"
+                  styleClass="leftPane">
+
+                <padding>
+                    <Insets top="60" right="50" bottom="60" left="50"/>
+                </padding>
+
+                <Label text="CRIAR CONTA"
+                       styleClass="title"/>
+
+                <Label text="Cadastre-se para acessar o sistema financeiro."
+                       wrapText="true"
+                       styleClass="subtitle"/>
+
+            </VBox>
+
+            <!-- DIREITA -->
+            <VBox prefWidth="600"
+                  spacing="15"
+                  alignment="CENTER">
+
+                <padding>
+                    <Insets top="40" right="70" bottom="40" left="70"/>
+                </padding>
+
+                <TextField fx:id="txtNome"
+                           promptText="Nome Completo"
+                           prefHeight="45"/>
+
+                <TextField fx:id="txtTelefone"
+                           promptText="Telefone"
+                           prefHeight="45"/>
+
+                <TextField fx:id="txtEmailCadastro"
+                           promptText="Email"
+                           prefHeight="45"/>
+
+                <PasswordField fx:id="txtSenhaCadastro"
+                               promptText="Senha"
+                               prefHeight="45"/>
+
+                <PasswordField fx:id="txtConfirmarSenha"
+                               promptText="Confirmar Senha"
+                               prefHeight="45"/>
+
+                <Button text="Cadastrar"
+                        fx:id="btnCadastrar"
+                        prefWidth="450"
+                        prefHeight="50"
+                        styleClass="primaryButton"/>
+
+                <Hyperlink text="Voltar ao Login"
+                           onAction="#voltarLogin"/>
+
+            </VBox>
+
+        </HBox>
+
+    </children>
+
+</AnchorPane>
+

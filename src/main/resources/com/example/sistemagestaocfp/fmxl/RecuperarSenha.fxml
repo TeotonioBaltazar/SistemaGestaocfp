@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.*?>
+        <?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="720.0" prefWidth="1200.0"
+            stylesheets="@../css/style.css"
+            xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.sistemagestaocfp.RecuperarSenhaController">
+
+    <children>
+
+        <HBox prefHeight="720" prefWidth="1200">
+
+            <!-- ESQUERDA -->
+            <VBox prefWidth="600"
+                  spacing="20"
+                  alignment="CENTER_LEFT"
+                  styleClass="leftPane">
+
+                <padding>
+                    <Insets top="60" right="50" bottom="60" left="50"/>
+                </padding>
+
+                <Label text="RECUPERAR SENHA"
+                       styleClass="title"/>
+
+                <Label text="Recupere sua conta com segurança."
+                       wrapText="true"
+                       styleClass="subtitle"/>
+
+            </VBox>
+
+            <!-- DIREITA -->
+            <VBox prefWidth="600"
+                  spacing="18"
+                  alignment="CENTER">
+
+                <padding>
+                    <Insets top="40" right="70" bottom="40" left="70"/>
+                </padding>
+
+                <TextField fx:id="txtEmailRecuperacao"
+                           promptText="Email"
+                           prefHeight="45"/>
+
+                <PasswordField fx:id="txtNovaSenha"
+                               promptText="Nova Senha"
+                               prefHeight="45"/>
+
+                <PasswordField fx:id="txtConfirmarNovaSenha"
+                               promptText="Confirmar Nova Senha"
+                               prefHeight="45"/>
+
+                <Button text="Recuperar"
+                        fx:id="btnRecuperar"
+                        prefWidth="450"
+                        prefHeight="50"
+                        styleClass="primaryButton"/>
+
+                <Hyperlink text="Voltar ao Login"
+                           onAction="#voltarLogin"/>
+
+            </VBox>
+
+        </HBox>
+
+    </children>
+
+</AnchorPane>
+
+
