@@ -9,6 +9,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
+<!-- Importação necessária dos ícones profissionais -->
 <?import org.kordamp.ikonli.javafx.FontIcon?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
@@ -111,11 +112,11 @@
 
                         <GridPane hgap="20.0" vgap="20.0">
                             <columnConstraints>
-                                <columnConstraints hgrow="SOMETIMES" minWidth="280.0" prefWidth="280.0" />
-                                <columnConstraints hgrow="SOMETIMES" minWidth="280.0" prefWidth="280.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="280.0" prefWidth="280.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="280.0" prefWidth="280.0" />
                             </columnConstraints>
                             <rowConstraints>
-                                <rowConstraints minHeight="100.0" vgrow="SOMETIMES" />
+                                <RowConstraints minHeight="100.0" vgrow="SOMETIMES" />
                             </rowConstraints>
                             <children>
                                 <VBox spacing="14.0" style="-fx-background-color: #ffffff; -fx-border-color: #e2e8f0; -fx-border-radius: 14px; -fx-background-radius: 14px;" GridPane.columnIndex="0" GridPane.rowIndex="0">
@@ -132,8 +133,8 @@
                                                                 <FontIcon iconLiteral="fas-utensils" iconSize="20" iconColor="#475569"/>
                                                             </children>
                                                         </VBox>
-                                                        <VBox">
-                                                        <children>
-                                                            <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Alimentação" />
-                                                            <Label style="-fx-font-size: 11px; -fx-padding: 2px 8px; -fx-background-radius: 6px; -fx-background-color: #fef2f2; -fx-text-fill: #ef4444; -fx-font-weight: 500;" text="Despesa" />
-                                                        </children>
+                                                        <VBox>
+                                                            <children>
+                                                                <Label style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #0f172a;" text="Alimentação" />
+                                                                <Label style="-fx-font-size: 11px; -fx-padding: 2px 8px; -fx-background-radius: 6px; -fx-background-color: #fef2f2; -fx-text-fill: #ef4444; -fx-font-weight: 500;" text="Despesa" />
+</BorderPane>
