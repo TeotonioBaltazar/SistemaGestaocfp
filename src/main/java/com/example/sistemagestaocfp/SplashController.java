@@ -1,7 +1,7 @@
 package com.example.sistemagestaocfp;
 
 import javafx.animation.Animation;
-import javafx.animation.FadeTransition;
+import javafx.animation.Interpolator;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -20,82 +20,73 @@ import java.util.ResourceBundle;
 public class SplashController implements Initializable {
 
     @FXML
-    private ImageView logo; // Certifica-te de que este ID existe no splash-view.fxml
+    private ImageView logo; // ID associado ao teu splash-view.fxml
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // ✨ 1. Inicia o efeito "vai e vem" estilo Teams no ícone
+        // 1. Inicia o efeito de flutuação contínuo idêntico ao Teams
         if (logo != null) {
-            iniciarAnimacaoTeams(logo);
+            iniciarAnimacaoEstiloTeams(logo);
         }
 
-        // 2. Thread temporizadora (Espera 4 segundos para mostrar os efeitos)
+        // 2. Conta exatamente 4 segundos em background mantendo a animação ativa
         new Thread(() -> {
             try {
-                Thread.sleep(4000);
+                Thread.sleep(4000); // 4000ms = 4 segundos
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            // Executa a transição suave de forma segura na UI Thread do JavaFX
-            Platform.runLater(() -> iniciarTransicaoSuave());
+            // 3. Faz o desvio instantâneo e limpo para a tela de login
+            Platform.runLater(() -> fazerDesvioParaLogin());
         }).start();
     }
 
-    private void iniciarAnimacaoTeams(ImageView icone) {
-        TranslateTransition transicao = new TranslateTransition(Duration.millis(600), icone);
-        transicao.setByY(-20);
-        transicao.setAutoReverse(true);
-        transicao.setCycleCount(Animation.INDEFINITE);
+    private void iniciarAnimacaoEstiloTeams(ImageView icone) {
+        // Altera para 500ms para o movimento de vai e vem ser mais dinâmico
+        TranslateTransition transicao = new TranslateTransition(Duration.millis(500), icone);
+        transicao.setByY(-25); // Altura ideal de subida
+        transicao.setAutoReverse(true); // Faz o efeito de volta (descer)
+        transicao.setCycleCount(Animation.INDEFINITE); // Infinito até fechar a tela
+
+        // 🔥 O SEGREDO DO TEAMS: Suaviza a subida e a descida no topo e na base
+        transicao.setInterpolator(Interpolator.EASE_BOTH);
+
         transicao.play();
     }
 
-    // ✨ 3. Novo método: Cria o efeito de esmaecer (Fade Out) antes de mudar de tela
-    private void iniciarTransicaoSuave() {
-        Stage stage = (Stage) Stage.getWindows().stream().filter(Window::isShowing).findFirst().orElse(null);
-
-        if (stage != null && stage.getScene() != null) {
-            Parent rootAtual = stage.getScene().getRoot();
-
-            // Faz a tela atual desaparecer gradualmente em 800 milissegundos
-            FadeTransition fadeOut = new FadeTransition(Duration.millis(800), rootAtual);
-            fadeOut.setFromValue(1.0);
-            fadeOut.setToValue(0.0);
-
-            // Assim que o efeito de desaparecer terminar, ele chama a tela de login
-            fadeOut.setOnFinished(event -> fazerDesvioParaLogin(stage));
-            fadeOut.play();
-        } else {
-            // Caso falhe por segurança, faz o desvio direto
-            fazerDesvioParaLogin(stage);
-        }
-    }
-
-    private void fazerDesvioParaLogin(Stage stage) {
+    private void fazerDesvioParaLogin() {
         try {
+            // Procura o arquivo FXML de Login
             URL loginLocation = getClass().getResource("/com/example/sistemagestaocfp/fmxl/Login.fxml");
+            if (loginLocation == null) {
+                loginLocation = getClass().getResource("fmxl/Login.fxml");
+            }
 
             if (loginLocation == null) {
                 System.err.println("[ERRO] O arquivo 'Login.fxml' não foi encontrado!");
                 return;
             }
 
+            // Carrega a estrutura de Login de forma imediata na memória
             FXMLLoader fxmlLoader = new FXMLLoader(loginLocation);
             Parent root = fxmlLoader.load();
 
-            if (stage == null) {
-                stage = (Stage) Stage.getWindows().stream().filter(Window::isShowing).findFirst().orElse(null);
-            }
+            // Resgata o Stage (janela) atual que está aberto
+            Stage stage = (Stage) Stage.getWindows().stream()
+                    .filter(Window::isShowing)
+                    .findFirst()
+                    .orElse(null);
 
             if (stage != null) {
-                // Configurações da nova tela maximizada
-                stage.setTitle("SCFP");
-                stage.setMaximized(true);
-                stage.setScene(new Scene(root));
-                stage.show();
+                // Troca direta do conteúdo da Scene (Evita recriar a janela e piscar o ecrã)
+                Scene novaCena = new Scene(root);
+                stage.setScene(novaCena);
+                stage.setTitle("SGCFP — Autenticação");
+                stage.setMaximized(true); // Mantém em ecrã inteiro nativo do Ubuntu
             }
 
         } catch (IOException e) {
-            System.err.println("[ERRO CRÍTICO] Falha ao ler o conteúdo do Login.fxml!");
+            System.err.println("[ERRO CRÍTICO] Falha ao transitar para o Login!");
             e.printStackTrace();
         }
     }

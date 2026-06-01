@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="768.0" prefWidth="1200.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sistemagestaocfp.DashboardController"><top>
+<VBox BorderPane.alignment="CENTER">
+   <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: #2c3e50; -fx-padding: 5 10 5 10;">
+      <children>
+         <Label text="💰" textFill="WHITE"/>
+         <Label text="SGFP — Sistema de Gestão Financeira Pessoal" textFill="WHITE">
+            <font>
+               <Font name="System Bold" size="12.0"/>
+            </font>
+         </Label>
+         <Region HBox.hgrow="ALWAYS"/>
+         <HBox spacing="15.0">
+            <children>
+               <Label text="—" textFill="WHITE"/>
+               <Label text="▢" textFill="WHITE"/>
+               <Label text="✕" textFill="WHITE"/>
+            </children>
+         </HBox>
+      </children>
+   </HBox>
+   <MenuBar>
+      <menus>
+         <Menu mnemonicParsing="False" text="Arquivo">
+            <items>
+               <MenuItem mnemonicParsing="False" text="Fechar"/>
+            </items>
+         </Menu>
+         <Menu mnemonicParsing="False" text="Editar"/>
+         <Menu mnemonicParsing="False" text="Exibir"/>
+      </menus>
+   </MenuBar>
+</VBox>
+   </top>
+   <left>
+      <VBox prefWidth="240.0" spacing="20.0" style="-fx-background-color: #1e293b; -fx-padding: 20;" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label text="💰" textFill="WHITE">
+                     <font>
+                        <Font size="24.0" />
+                     </font>
+                  </Label>
+                  <VBox>
+                     <children>
+                        <Label text="SGFP" textFill="WHITE">
+                           <font>
+                              <Font name="System Bold" size="18.0" />
+                           </font>
+                        </Label>
+                        <Label textFill="#94a3b8" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <VBox spacing="5.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" onAction="#irParaTransacoes" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8;" text="↻  Transações">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" style="-fx-background-color: #3b82f6; -fx-text-fill: white;" text="▦  Dashboard">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8;" text="≡  Categorias">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8;" text="◎  Metas">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8;" text="⎙  Relatórios">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+                  <Button alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" mnemonicParsing="False" style="-fx-background-color: transparent; -fx-text-fill: #94a3b8;" text="⚙  Definições">
+                     <padding>
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                     </padding>
+                  </Button>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </left>
+   <bottom>
+      <HBox spacing="20.0" style="-fx-background-color: #f1f5f9; -fx-padding: 5 15 5 15; -fx-border-color: #e2e8f0; -fx-border-width: 1 0 0 0;" BorderPane.alignment="CENTER">
+      </HBox>
+   </bottom>
+   <right>
+      <ScrollPane fitToWidth="true" style="-fx-background-color: #f8fafc;" BorderPane.alignment="CENTER">
+         <content>
+            <VBox spacing="20.0" style="-fx-padding: 20; -fx-background-color: #f8fafc;">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <VBox>
+                           <children>
+                              <Label text="Dashboard" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="24.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Início / Painel geral" textFill="#64748b" />
+                           </children>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField promptText="🔍  Pesquisar…" style="-fx-pref-width: 200; -fx-background-radius: 5;" />
+                        <Button fx:id="btnNovaTransacao" mnemonicParsing="False" onAction="#abrirNovaTransacao" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-background-radius: 5; -fx-font-weight: bold;" text=" Nova Transação">
+                           <padding>
+                              <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                           </padding>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <GridPane hgap="15.0" vgap="15.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                        <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints minHeight="10.0" prefHeight="100.0" vgrow="SOMETIMES" />
+                     </rowConstraints>
+                     <children>
+                        <VBox spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1));">
+                           <children>
+                              <Label text="Receitas (Mês)" textFill="#64748b" />
+                              <Label text="" textFill="#10b981">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label text="▲ mês anterior" textFill="#10b981">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1));" GridPane.columnIndex="1">
+                           <children>
+                              <Label text="Despesas (Mês)" textFill="#64748b" />
+                              <Label text="" textFill="#ef4444">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label text="▼  mês anterior" textFill="#10b981">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1));" GridPane.columnIndex="2">
+                           <children>
+                              <Label text="Saldo Atual" textFill="#64748b" />
+                              <Label text="" textFill="#3b82f6">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label text="▲ Saldo positivo" textFill="#3b82f6">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                        <VBox spacing="5.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1));" GridPane.columnIndex="3">
+                           <children>
+                              <Label text="Poupanças" textFill="#64748b" />
+                              <Label text="" textFill="#0f172a">
+                                 <font>
+                                    <Font name="System Bold" size="20.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Meta mensal: " textFill="#64748b">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                           </children>
+                        </VBox>
+                     </children>
+                  </GridPane>
+                  <HBox spacing="15.0">
+                     <children>
+                        <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label text="Fluxo Mensal — 2026" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <BarChart prefHeight="240.0">
+                                 <xAxis>
+                                    <CategoryAxis side="BOTTOM" />
+                                 </xAxis>
+                                 <yAxis>
+                                    <NumberAxis side="LEFT" />
+                                 </yAxis>
+                              </BarChart>
+                           </children>
+                        </VBox>
+                        <VBox prefWidth="380.0" spacing="12.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);">
+                           <children>
+                              <Label text="Por Categoria" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="" textFill="#334155" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label text="" textFill="#1e293b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                       </children>
+                                    </HBox>
+                                    <ProgressBar maxWidth="1.7976931348623157E308" progress="0.78" style="-fx-accent: #3b82f6;" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="" textFill="#334155" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label text="" textFill="#1e293b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                       </children>
+                                    </HBox>
+                                    <ProgressBar maxWidth="1.7976931348623157E308" progress="0.58" style="-fx-accent: #f59e0b;" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="" textFill="#334155" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label text="" textFill="#1e293b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                       </children>
+                                    </HBox>
+                                    <ProgressBar maxWidth="1.7976931348623157E308" progress="0.46" style="-fx-accent: #10b981;" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="" textFill="#334155" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label text="" textFill="#1e293b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                       </children>
+                                    </HBox>
+                                    <ProgressBar maxWidth="1.7976931348623157E308" progress="0.27" style="-fx-accent: #ef4444;" />
+                                 </children>
+                              </VBox>
+                              <VBox spacing="4.0">
+                                 <children>
+                                    <HBox>
+                                       <children>
+                                          <Label text="" textFill="#334155" />
+                                          <Region HBox.hgrow="ALWAYS" />
+                                          <Label text="" textFill="#1e293b"><font><Font name="System Bold" size="12.0" /></font></Label>
+                                       </children>
+                                    </HBox>
+                                    <ProgressBar maxWidth="1.7976931348623157E308" progress="0.21" style="-fx-accent: #a855f7;" />
+                                 </children>
+                              </VBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <VBox spacing="10.0" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 8; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1));">
+                     <children>
+                        <HBox alignment="CENTER_LEFT">
+                           <children>
+                              <Label text="Últimas Transações" textFill="#1e293b">
+                                 <font>
+                                    <Font name="System Bold" size="14.0" />
+                                 </font>
+                              </Label>
+                              <Region HBox.hgrow="ALWAYS" />
+                           </children>
+                        </HBox>
+                        <TableView prefHeight="220.0" style="-fx-background-radius: 5;">
+                           <columns>
+                              <TableColumn prefWidth="120.0" text="Data" />
+                              <TableColumn prefWidth="280.0" text="Descrição" />
+                              <TableColumn prefWidth="150.0" text="Categoria" />
+                              <TableColumn prefWidth="120.0" text="Tipo" />
+                              <TableColumn prefWidth="150.0" text="Valor" />
+                              <TableColumn prefWidth="130.0" text="Estado" />
+                           </columns>
+                           <columnResizePolicy>
+                              <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                           </columnResizePolicy>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </content>
+      </ScrollPane>
+   </right>
+</BorderPane>

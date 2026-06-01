@@ -2,52 +2,40 @@ package com.example.sistemagestaocfp;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.stage.Stage;
-import java.io.IOException;
 
 public class DashboardController {
 
     @FXML private Button btnDashboard;
     @FXML private Button btnTransacoes;
     @FXML private Button btnCategorias;
+    @FXML private Button btnNovaTransacao;
 
-    // Método Utilitário para trocar de tela mantendo a janela atual
-    private void trocarTela(ActionEvent event, String fxmlFile, String titulo) {
-        try {
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource(fxmlFile));
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle(titulo);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException e) {
-            System.out.println("Erro ao carregar a tela: " + fxmlFile);
-            e.printStackTrace();
-        }
+    @FXML
+    public void irParaDashboard(ActionEvent event) {
+        // Já estamos no Dashboard, não faz nada para evitar recargas desnecessárias
     }
 
     @FXML
-    void irParaDashboard(ActionEvent event) {
-        // Já estamos no Dashboard, não faz nada ou recarrega
+    public void irParaTransacoes(ActionEvent event) {
+        // Usa o GerenciadorJanelas para uma transição instantânea e fluida
+        GerenciadorJanelas.trocarTela(event, "transacoes.fxml");
     }
 
     @FXML
-    void irParaTransacoes(ActionEvent event) {
-        trocarTela(event, "transacoes.fxml", "SGCFP — Transações");
+    public void irParaCategorias(ActionEvent event) {
+        // Transição limpa para a tela de Categorias
+        GerenciadorJanelas.trocarTela(event, "Categorias.fxml");
     }
 
     @FXML
-    void irParaCategorias(ActionEvent event) {
-        trocarTela(event, "Categorias.fxml", "SGCFP — Categorias");
+    public void abrirNovaTransacao(ActionEvent event) {
+        // Vinculado ao botão azul ou verde de atalho para registrar movimentos
+        GerenciadorJanelas.trocarTela(event, "transacoes.fxml");
     }
 
     @FXML
     public void initialize() {
-        System.out.println("Dashboard inicializado com sucesso!");
-        // Aqui vais carregar os gráficos e as estatísticas do MySQL no futuro
+        System.out.println("Dashboard inicializado com sucesso de forma ultra rápida!");
     }
 }
