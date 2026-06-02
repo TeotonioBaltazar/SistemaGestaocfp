@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox prefWidth="400.0" spacing="15.0" style="-fx-background-color: #ffffff; -fx-padding: 25;" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.sistemagestaocfp.NovaCategoriaController">
+    <children>
+        <Label style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;" text="Nova Categoria" />
+
+        <VBox spacing="5.0">
+            <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Tipo" />
+            <ComboBox fx:id="cbTipo" maxWidth="1.7976931348623157E308" promptText="Selecione o tipo">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Receita" />
+                        <String fx:value="Despesa" />
+                    </FXCollections>
+                </items>
+            </ComboBox>
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Nome" />
+            <TextField fx:id="txtNome" promptText="Ex: Alimentação" />
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Valor Inicial (Kz)" />
+            <TextField fx:id="txtValor" promptText="0.00" />
+        </VBox>
+
+        <VBox spacing="5.0">
+            <Label style="-fx-text-fill: #64748b; -fx-font-size: 12px;" text="Descrição" />
+            <TextArea fx:id="txtDescricao" prefRowCount="3" promptText="Breve descrição..." />
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <padding>
+                <Insets top="10.0" />
+            </padding>
+            <children>
+                <Button mnemonicParsing="false" onAction="#cancelar" style="-fx-background-color: #e2e8f0; -fx-padding: 8 16;" text="Cancelar" />
+                <Button mnemonicParsing="false" onAction="#salvar" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16;" text="Salvar Categoria" />
+            </children>
+        </HBox>
+    </children>
+</VBox>

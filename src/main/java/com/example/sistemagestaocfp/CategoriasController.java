@@ -22,9 +22,11 @@ public class CategoriasController {
         GerenciadorJanelas.trocarTela(event, "transacoes.fxml");
     }
 
+
     @FXML
-    public void irParaCategorias(ActionEvent event) {
-        // Já estamos na tela de Categorias, não faz nada para evitar recargas desnecessárias
+    public void novaCategoria(ActionEvent event) {
+         GerenciadorJanelas.trocarTela(event, "NovaCategoria.fxml");
+
     }
 
     @FXML

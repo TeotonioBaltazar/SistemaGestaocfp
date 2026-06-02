@@ -34,6 +34,7 @@ public class DashboardController {
         GerenciadorJanelas.trocarTela(event, "transacoes.fxml");
     }
 
+
     @FXML
     public void initialize() {
         System.out.println("Dashboard inicializado com sucesso de forma ultra rápida!");
