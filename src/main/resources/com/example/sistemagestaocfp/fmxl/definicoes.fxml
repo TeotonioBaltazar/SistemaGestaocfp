@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml">
+
+    <left>
+        <VBox spacing="10" style="-fx-background-color: #1E3A5F; -fx-padding: 20;">
+            <Label text="SCFP" style="-fx-text-fill: white; -fx-font-size: 18px;"/>
+
+            <Button text="Dashboard"/>
+            <Button text="Transações"/>
+            <Button text="Categorias"/>
+            <Button text="Metas"/>
+            <Button text="Relatórios"/>
+            <Button text="Definições" style="-fx-background-color: #2E86DE; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+
+            <Label text="Definições" style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <TitledPane text="Perfil" expanded="true">
+                <VBox spacing="10" style="-fx-padding: 10;">
+                    <TextField promptText="Nome"/>
+                    <TextField promptText="Email"/>
+                    <TextField promptText="Telefone"/>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="Segurança" expanded="false">
+                <VBox spacing="10" style="-fx-padding: 10;">
+                    <PasswordField promptText="Nova senha"/>
+                    <PasswordField promptText="Confirmar senha"/>
+                </VBox>
+            </TitledPane>
+
+            <TitledPane text="Preferências" expanded="false">
+                <VBox spacing="10" style="-fx-padding: 10;">
+                    <ComboBox promptText="Tema"/>
+                    <ComboBox promptText="Idioma"/>
+                </VBox>
+            </TitledPane>
+
+            <HBox spacing="10">
+                <Button text="Guardar"/>
+                <Button text="Cancelar"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>
