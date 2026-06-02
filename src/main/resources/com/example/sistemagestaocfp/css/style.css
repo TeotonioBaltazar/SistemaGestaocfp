@@ -13,6 +13,15 @@
 
     -fx-background-repeat: no-repeat;
 }
+.error-message {
+    -fx-text-fill: red;
+    -fx-font-size: 12px;
+}
+
+.success-message {
+    -fx-text-fill: green;
+    -fx-font-size: 12px;
+}
 
 /* TÍTULO GRANDE */
 .title{

@@ -1,51 +1,51 @@
 package com.example.sistemagestaocfp;
 
+import com.example.sistemagestaocfp.service.AuthService;
+import com.example.sistemagestaocfp.model.Usuario;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.*;
 import javafx.stage.Stage;
+
 import java.io.IOException;
 import java.net.URL;
 
 public class LoginController {
 
+    @FXML private TextField txtEmail;
+    @FXML private PasswordField txtSenha;
+    @FXML private Label labelMensagem;
+    @FXML private Button btnEntrar;
+    @FXML private Hyperlink linkRecuperar;
+    @FXML private Button btnCriarConta;
+
+    private AuthService authService;
+
     public LoginController() {
+        this.authService = new AuthService();
     }
 
-    // Método centralizado para trocar de tela e FORÇAR ecrã inteiro em todas
+    // Método para trocar de tela
     private void mudarTela(ActionEvent event, String fxmlFile, String titulo) {
         try {
-            // Encontra o arquivo FXML dentro da pasta /fmxl/
             URL fxmlLocation = getClass().getResource("/com/example/sistemagestaocfp/fmxl/" + fxmlFile);
 
             if (fxmlLocation == null) {
-                fxmlLocation = getClass().getResource("fmxl/" + fxmlFile);
+                throw new IOException("Arquivo '" + fxmlFile + "' não encontrado na pasta /fmxl/");
             }
 
-            if (fxmlLocation == null) {
-                throw new IOException("Não foi possível encontrar o ficheiro '" + fxmlFile + "' na pasta /fmxl/.");
-            }
-
-            // Carrega o FXML de forma instanciada (Evita o erro de Location is Required)
             FXMLLoader fxmlLoader = new FXMLLoader(fxmlLocation);
             Parent root = fxmlLoader.load();
 
-            // Pega a janela atual
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-            // Aplica a nova cena
             stage.setScene(new Scene(root));
             stage.setTitle(titulo);
-
-            // 🔥 TRUQUE DE OURO: Desativa o modo maximizado e ativa-o novamente.
-            // Isto força o Windows/Ubuntu a redesenhar a janela em ecrã inteiro,
-            // mesmo que o FXML anterior ou atual tenha tamanhos diferentes.
             stage.setMaximized(false);
             stage.setMaximized(true);
-
             stage.show();
 
         } catch (IOException e) {
@@ -54,21 +54,40 @@ public class LoginController {
         }
     }
 
+    // REALIZAR LOGIN
     @FXML
-    public void realizarLogin(ActionEvent event) throws Exception {
-        // Ao entrar, vai para o Dashboard em ecrã inteiro
-        mudarTela(event, "Dashboard.fxml", "SGCFP — Dashboard Principal");
+    public void realizarLogin(ActionEvent event) {
+        String email = txtEmail.getText().trim();
+        String senha = txtSenha.getText();
+
+        if (email.isEmpty() || senha.isEmpty()) {
+            labelMensagem.setStyle("-fx-text-fill: red;");
+            labelMensagem.setText("❌ Preencha email e senha!");
+            return;
+        }
+
+        Usuario usuario = authService.login(email, senha);
+
+        if (usuario != null) {
+            labelMensagem.setStyle("-fx-text-fill: green;");
+            labelMensagem.setText("✅ Login realizado! Bem-vindo, " + usuario.getPrimeiroNome());
+            mudarTela(event, "Dashboard.fxml", "SGCFP - Dashboard Principal");
+        } else {
+            labelMensagem.setStyle("-fx-text-fill: red;");
+            labelMensagem.setText("❌ Email ou senha incorretos!");
+            txtSenha.clear();
+        }
     }
 
+    // ABRIR CADASTRO
     @FXML
-    public void abrirCadastro(ActionEvent event) throws Exception {
-        // Vai para a tela de Cadastro ocupando também o ecrã inteiro
-        mudarTela(event, "Cadastro.fxml", "SGCFP — Criar Conta");
+    public void abrirCadastro(ActionEvent event) {
+        mudarTela(event, "Cadastro.fxml", "SGCFP - Criar Conta");
     }
 
+    // ABRIR RECUPERAR SENHA
     @FXML
-    public void abrirRecuperacao(ActionEvent event) throws Exception {
-        // Vai para a tela de Recuperar Senha ocupando também o ecrã inteiro
-        mudarTela(event, "RecuperarSenha.fxml", "SGCFP — Recuperar Senha");
+    public void abrirRecuperacao(ActionEvent event) {
+        mudarTela(event, "RecuperarSenha.fxml", "SGCFP - Recuperar Senha");
     }
 }

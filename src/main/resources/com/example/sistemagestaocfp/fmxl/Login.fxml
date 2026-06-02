@@ -22,6 +22,7 @@
         <HBox AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
 
+                <!-- ESQUERDA -->
                 <VBox alignment="CENTER_LEFT" spacing="20" styleClass="leftPane" HBox.hgrow="ALWAYS">
                     <padding>
                         <Insets bottom="60" left="50" right="50" top="60" />
@@ -32,26 +33,34 @@
                     </children>
                 </VBox>
 
+                <!-- DIREITA -->
                 <VBox alignment="CENTER" spacing="18" HBox.hgrow="ALWAYS" maxWidth="800.0">
                     <padding>
                         <Insets bottom="40" left="70" right="70" top="40" />
                     </padding>
                     <children>
+
                         <Label styleClass="greenText" text="LOGIN" />
 
                         <TextField fx:id="txtEmail" prefHeight="45" promptText="Email" maxWidth="450.0" />
                         <PasswordField fx:id="txtSenha" prefHeight="45" promptText="Senha" maxWidth="450.0" />
 
+                        <!-- Label de mensagem -->
+                        <Label fx:id="labelMensagem" prefHeight="30" style="-fx-font-size: 12px;" text="" maxWidth="450.0" />
+
+                        <!-- Botão ENTRAR com action -->
                         <Button fx:id="btnEntrar" onAction="#realizarLogin" prefHeight="50" prefWidth="450.0" maxWidth="450.0" styleClass="primaryButton" text="Entrar" />
 
+                        <!-- Link Recuperar Senha com action -->
                         <Hyperlink fx:id="linkRecuperar" onAction="#abrirRecuperacao" text="Recuperar senha" />
 
+                        <!-- Botão CRIAR CONTA com action -->
                         <Button fx:id="btnCriarConta" onAction="#abrirCadastro" prefHeight="50" prefWidth="450.0" maxWidth="450.0" styleClass="secondaryButton" text="Criar Conta" />
+
                     </children>
                 </VBox>
 
             </children>
         </HBox>
-
     </children>
 </AnchorPane>

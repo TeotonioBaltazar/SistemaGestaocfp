@@ -6,7 +6,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class ConexaoBD{
-    private static final String URL = "jdbc:mysql://localhost:3306/SistemcontroleFP?useTimezone=true&serverTimezone=UTC&useSSL=false";
+    // Adicione &allowPublicKeyRetrieval=true no final da string
+    private static final String URL = "jdbc:mysql://localhost:3306/SistemcontroleFP?useTimezone=true&serverTimezone=UTC&useSSL=false&allowPublicKeyRetrieval=true";
     private static final String USUARIO = "root";
     private static final String SENHA = "##942714230teo";
 
